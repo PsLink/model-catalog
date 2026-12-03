@@ -1,7 +1,10 @@
 apiVersion: catalog.swiss/v2
 name: glm-5.3-flash-w8a8
-displayName: glm-5.3-flash
-description: 'glm-5.3-flash on 2 nodes of 8 ASCEND-910B4-1 GPUs. Configs use ascend weights. Does not fit on one node: a LeaderWorkerSet group, which needs the LWS controller and RDMA (rdma-shared-dev-plugin).'
+displayName: GLM-5.3-Flash-w8a8
+description: >-
+  GLM-5.3-Flash W8A8 uses Ascend weights on ASCEND-910B4-1, with single-node TP8
+  and two-node TP8 DP2 configurations on eight NPUs per node. The two-node
+  configuration requires the LeaderWorkerSet controller and RDMA (rdma-shared-dev-plugin).
 family: glm
 tags:
   - chat
@@ -12,5 +15,22 @@ origins:
     tool: baseline-hub
     by: link
     url: http://172.28.4.5:30522/baseline-hub/74
+  - variant: vllm-tp8-ascend-910b4-1-baseline@1.0.0
+    tool: baseline-hub
+    by: link
+    url: http://172.28.4.5:30522/baseline-hub/187
+  - variant: vllm-tp8-ascend-910b4-1-optimized@1.0.0
+    tool: baseline-hub
+    by: link
+    url: http://172.28.4.5:30522/baseline-hub/188
+    from: vllm-tp8-ascend-910b4-1-baseline@1.0.0
 source:
   hf: Eco-Tech/GLM-5.3-Flash-w8a8
+tuning:
+  - baseline: vllm-tp8-ascend-910b4-1-baseline@1.0.0
+    optimized: vllm-tp8-ascend-910b4-1-optimized@1.0.0
+    uplift: 17.0
+    workloads:
+      - name: BFCL — bfcl-v4-multi-turn-long-context-v1
+        uplift: 17.0
+    report: glm-5.3-flash-ascend-910b4-1-report.html

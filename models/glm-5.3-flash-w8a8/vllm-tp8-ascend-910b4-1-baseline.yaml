@@ -1,0 +1,105 @@
+# Serving configs measured, and where marked tuned, by LLM AutoTune.
+apiVersion: catalog.swiss/v2
+kind: Variant
+model: glm-5.3-flash-w8a8
+id: vllm-tp8-ascend-910b4-1-baseline
+version: 1.0.0
+servedName: GLM-5.3-Flash
+description: 'Baseline: TP8 on eight ASCEND-910B4-1 GPUs, single node, ascend weights.'
+engine: vllm
+chart:
+  name: vllm
+  version: '>=0.9.1'
+image:
+  repository: quay.io/ascend/vllm-ascend
+  tag: pinned@sha256:7859b75177884252d2b703eff727831ccab4e33a8bde0a9b4ac7563facc98b33
+requires:
+  gpus: 8
+  topology: single-node
+  vendor: ascend
+  gpuProduct:
+    - Ascend-910B4
+values:
+  env:
+    - name: VLLM_USE_V2_MODEL_RUNNER
+      value: '0'
+    - name: PYTORCH_NPU_ALLOC_CONF
+      value: expandable_segments:True
+    - name: HCCL_BUFFSIZE
+      value: '1024'
+    - name: HCCL_OP_EXPANSION_MODE
+      value: AIV
+    - name: VLLM_EXECUTE_MODEL_TIMEOUT_SECONDS
+      value: '3000'
+    - name: HCCL_EXEC_TIMEOUT
+      value: '3600'
+    - name: HCCL_CONNECT_TIMEOUT
+      value: '1200'
+    - name: VLLM_ENGINE_READY_TIMEOUT_S
+      value: '3600'
+    - name: ASCEND_RT_VISIBLE_DEVICES
+      value: 0,1,2,3,4,5,6,7
+    - name: ASCEND_GLOBAL_LOG_LEVEL
+      value: '1'
+    - name: ASCEND_PROCESS_LOG_PATH
+      value: /root/ascend/log
+  shm:
+    enabled: true
+    sizeLimit: 16Gi
+  model:
+    mountPath: /model
+    hostPathType: Directory
+    contextLength: '1048576'
+  volumes:
+    - name: cann-diagnostics
+      hostPath:
+        path: /data/share/deployments/glm-5.3-flash-910b4-cann
+        type: DirectoryOrCreate
+  extraArgs:
+    - --trust-remote-code
+    - --quantization=ascend
+    - --tool-call-parser=glm47
+    - --reasoning-parser=glm47
+    - --enable-auto-tool-choice
+    - --data-parallel-size=1
+    - --tensor-parallel-size=8
+    - --enable-expert-parallel
+    - --max-num-seqs=32
+    - --seed=1024
+    - --max-model-len=1048576
+    - --max-num-batched-tokens=8192
+    - --gpu-memory-utilization=0.9
+    - --limit-mm-per-prompt={"image":1,"video":0}
+    - --compilation-config={"cudagraph_mode":"FULL_DECODE_ONLY","cudagraph_capture_sizes":[4,8,16,32,64,96,128]}
+    - --speculative-config={"method":"deepseek_mtp","num_speculative_tokens":3,"enforce_eager":true}
+    - --model-loader-extra-config={"enable_multithread_load":true,"num_threads":128}
+    - --safetensors-load-strategy=lazy
+  resources:
+    limits:
+      cpu: '32'
+      memory: 768Gi
+      ephemeral-storage: 16Gi
+    requests:
+      cpu: '32'
+      memory: 64Gi
+      ephemeral-storage: 16Gi
+  modelCheck:
+    requiredGlobs:
+      - config.json
+      - '*.safetensors'
+  hangWatcher:
+    enabled: false
+  hostNetwork: false
+  startupProbe:
+    httpGet:
+      path: /health
+      port: http
+    periodSeconds: 30
+    timeoutSeconds: 10
+    failureThreshold: 180
+  volumeMounts:
+    - name: cann-diagnostics
+      mountPath: /root/ascend/log
+  securityContext:
+    privileged: true
+  progressDeadlineSeconds: 7200
