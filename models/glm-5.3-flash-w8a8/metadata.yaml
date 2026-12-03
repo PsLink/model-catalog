@@ -1,6 +1,6 @@
 apiVersion: catalog.swiss/v2
 name: glm-5.3-flash-w8a8
-displayName: glm-5.3-flash
+displayName: GLM-5.3-Flash-w8a8
 description: >-
   GLM-5.3-Flash W8A8 uses Ascend weights on ASCEND-910B4-1, with single-node TP8
   and two-node TP8 DP2 configurations on eight NPUs per node. The two-node
