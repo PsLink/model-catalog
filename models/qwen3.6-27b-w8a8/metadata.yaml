@@ -12,6 +12,8 @@ origins:
     tool: baseline-hub
     by: link
     url: http://172.28.4.5:30522/baseline-hub/86
+  - variant: vllm-tp4-ascend-910b4-1-baseline@1.0.0
+    tool: baseline-hub
 source:
   hf: Eco-Tech/Qwen3.6-27B-w8a8
 tuning:
@@ -24,3 +26,10 @@ tuning:
   - name: 8k + 1k
     uplift: 4.9
   report: qwen3.6-27b-w8a8-ascend-910b4-1-report.html
+- baseline: vllm-tp4-ascend-910b4-1-baseline@1.0.0
+  optimized: vllm-tp2-dp2-ascend-910b4-1-optimized@1.0.0
+  uplift: 29.0
+  workloads:
+  - name: BFCL — bfcl-v4-multi-turn-long-context-v1
+    uplift: 29.0
+  report: qwen3.6-27b-w8a8-ascend-910b4-1-tp4-vs-tp2-dp2-bfcl-report.html
