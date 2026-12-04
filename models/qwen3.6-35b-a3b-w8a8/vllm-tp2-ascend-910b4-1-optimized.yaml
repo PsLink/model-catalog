@@ -39,8 +39,6 @@ values:
       value: '1'
     - name: TASK_QUEUE_ENABLE
       value: '1'
-  cart:
-    enabled: false
   model:
     mountPath: /models
     hostPathType: Directory
@@ -75,9 +73,6 @@ values:
     requests:
       cpu: '16'
       memory: 128Gi
-  hangWatcher:
-    enabled: false
-  hostNetwork: true
   startupProbe:
     httpGet:
       path: /health
