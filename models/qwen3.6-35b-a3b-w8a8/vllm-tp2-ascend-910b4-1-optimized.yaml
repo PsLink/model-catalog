@@ -43,7 +43,6 @@ values:
     mountPath: /models
     hostPathType: Directory
     contextLength: '135168'
-  dnsPolicy: ClusterFirstWithHostNet
   extraArgs:
     - --data-parallel-size=1
     - --tensor-parallel-size=2
