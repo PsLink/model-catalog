@@ -4,7 +4,7 @@ kind: Variant
 model: qwen3.6-35b-a3b-w8a8
 id: vllm-tp2-ascend-910b4-1-optimized
 version: 1.0.0
-servedName: qwen3.6-35b
+servedName: qwen3.6-35b-a3b
 description: 'Tuned by LLM AutoTune: TP2 on two ASCEND-910B4-1 GPUs, single node, ascend weights. Normalized throughput within the SLO vs the baseline variant: +18.0% (BFCL — bfcl-v4-multi-turn-long-context-v1).'
 engine: vllm
 chart:
