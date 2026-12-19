@@ -12,11 +12,11 @@ origins:
   - variant: vllm-tp8-ascend-910b4-1-baseline@1.0.0
     tool: baseline-hub
     by: link
-    url: http://172.28.44.16:30522/baseline-hub/372
+    url: http://119.28.136.39/hub/baseline-hub/372
   - variant: vllm-tp8-ascend-910b4-1-optimized@1.0.0
     tool: baseline-hub
     by: link
-    url: http://172.28.44.16:30522/baseline-hub/377
+    url: http://119.28.136.39/hub/baseline-hub/377
     from: vllm-tp8-ascend-910b4-1-baseline@1.0.0
 tuning:
   - baseline: vllm-tp8-ascend-910b4-1-baseline@1.0.0

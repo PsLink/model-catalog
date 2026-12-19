@@ -5,11 +5,11 @@ model: deepseek-v4.1-flash-1214-w4a8
 id: vllm-tp8-ascend-910b4-1-baseline
 version: 1.0.0
 servedName: deepseek-v41
-description: 'Baseline: TP8 on eight ASCEND-910B4-1 GPUs, single node, ascend weights.'
+description: "Baseline: TP8 on eight ASCEND-910B4-1 GPUs, single node, ascend weights."
 engine: vllm
 chart:
   name: vllm
-  version: '>=0.9.12'
+  version: ">=0.9.12"
 image:
   repository: quay.io/ascend/vllm-ascend
   tag: v0.34.0rc1
@@ -22,28 +22,21 @@ requires:
 values:
   env:
     - name: VLLM_USE_V2_MODEL_RUNNER
-      value: '1'
+      value: "1"
     - name: VLLM_ENGINE_READY_TIMEOUT_S
-      value: '360000'
+      value: "360000"
     - name: HCCL_BUFFSIZE
-      value: '1024'
+      value: "1024"
     - name: PYTORCH_NPU_ALLOC_CONF
       value: expandable_segments:True
     - name: HCCL_OP_EXPANSION_MODE
       value: AIV
-  cart:
-    enabled: false
   model:
     mountPath: /models
     hostPathType: Directory
-    contextLength: '150000'
+    contextLength: "150000"
   scaler:
     enabled: false
-  volumes:
-    - name: cann-diagnostics
-      hostPath:
-        path: /data/share/deployments/dsv41-w4a8-cann
-        type: DirectoryOrCreate
   extraArgs:
     - --tensor-parallel-size=8
     - --enable-expert-parallel
@@ -68,17 +61,17 @@ values:
     - --compilation-config={"cudagraph_mode":"FULL_DECODE_ONLY"}
   resources:
     limits:
-      cpu: '32'
+      cpu: "32"
       memory: 768Gi
     requests:
-      cpu: '32'
+      cpu: "32"
       memory: 768Gi
   modelRoute:
     nginx:
       peers:
         - use: backend
           priority: 2
-          maxConcurrency: 48
+          maxConcurrency: 24
         - use: backend-svc
           priority: 1
   hangWatcher:
@@ -90,9 +83,6 @@ values:
     periodSeconds: 10
     failureThreshold: 360
     initialDelaySeconds: 60
-  volumeMounts:
-    - name: cann-diagnostics
-      mountPath: /root/ascend/log
   readinessProbe:
     httpGet:
       path: /health
