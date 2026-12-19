@@ -1,6 +1,6 @@
 apiVersion: catalog.swiss/v2
 name: deepseek-v4.1-flash-1214-w4a8
-displayName: deepseek-v41
+displayName: DeepSeek-V4.1-Flash-1214-w4a8
 description: deepseek-v41 on 8 ASCEND-910B4-1 GPUs. Configs use ascend weights.
 family: deepseek
 tags:
