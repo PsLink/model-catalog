@@ -11,6 +11,6 @@ origins:
   - variant: vllm-tp4-ascend-910b4-1-baseline@1.0.0
     tool: baseline-hub
     by: link
-    url: http://172.28.44.16:30522/baseline-hub/391
+    url: http://119.28.136.39/hub/baseline-hub/391
 source:
   hf: meta-models/Muse-Glimmer-1.5-30B

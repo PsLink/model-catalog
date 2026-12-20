@@ -10,9 +10,8 @@ chart:
   name: vllm
   version: '>=0.9.12'
 image:
-  repository: quay.io/ascend/vllm-ascend@sha256
-  tag: 95ea89089cf2f1063252634ae299cc9a61010ab183c83369560eb8fe4cd28448
-  digest: sha256:95ea89089cf2f1063252634ae299cc9a61010ab183c83369560eb8fe4cd28448
+  repository: quay.io/ascend/vllm-ascend
+  tag: pinned@sha256:95ea89089cf2f1063252634ae299cc9a61010ab183c83369560eb8fe4cd28448
 requires:
   gpus: 4
   topology: single-node
@@ -25,14 +24,10 @@ values:
       value: '360000'
     - name: PYTORCH_NPU_ALLOC_CONF
       value: expandable_segments:True
-  cart:
-    enabled: false
   model:
     mountPath: /models
     hostPathType: Directory
     contextLength: '1048576'
-  scaler:
-    enabled: false
   extraArgs:
     - --tensor-parallel-size=4
     - --dtype=bfloat16
