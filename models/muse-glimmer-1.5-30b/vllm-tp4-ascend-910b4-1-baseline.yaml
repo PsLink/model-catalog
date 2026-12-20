@@ -11,14 +11,7 @@ chart:
   version: '>=0.9.12'
 image:
   repository: quay.io/ascend/vllm-ascend
-  tag: nightly-main
-  # NOTE: This is a nightly build pinned by digest as of 2026-12-19.
-  # The `nightly-main` tag is rebuilt multiple times per day, so this exact
-  # digest may already be unpullable by the time you read this (observed to
-  # fail within ~24h). Re-pull `nightly-main` and update the digest before
-  # reusing this recipe, or run against the floating tag directly if exact
-  # reproducibility is not required.
-  # digest: sha256:95ea89089cf2f1063252634ae299cc9a61010ab183c83369560eb8fe4cd28448
+  tag: nightly-releases-v0.35.0rc
 requires:
   gpus: 4
   topology: single-node
