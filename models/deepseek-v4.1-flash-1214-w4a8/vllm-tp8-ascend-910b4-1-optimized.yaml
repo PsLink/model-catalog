@@ -35,8 +35,6 @@ values:
     mountPath: /models
     hostPathType: Directory
     contextLength: "150000"
-  scaler:
-    enabled: false
   extraArgs:
     - --tensor-parallel-size=8
     - --enable-expert-parallel
