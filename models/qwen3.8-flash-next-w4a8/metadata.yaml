@@ -1,7 +1,7 @@
 apiVersion: catalog.swiss/v2
 name: qwen3.8-flash-next-w4a8
-displayName: qwen3.8-flash-next
-description: qwen3.8-flash-next on 8 ASCEND-910B4-1 GPUs. Configs use ascend weights.
+displayName: Qwen3.8-Flash-Next-w4a8
+description: Qwen3.8-Flash-Next-w4a8 on 8 ASCEND-910B4-1 GPUs. Configs use ascend weights.
 family: qwen
 tags:
   - chat
